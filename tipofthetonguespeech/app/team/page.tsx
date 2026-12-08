@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -127,13 +126,15 @@ I believe every child is unique, with their own strengths, interests, and ways o
   },
 ]
 
+// Subheadings that are left out so every bio reads the same way.
+const headings = ['Education and Credentials', 'Professional Experience', 'Special Interests', 'Personal Interests', 'Philosophy of Care']
+
 function TeamCard({ member, tint }: { member: (typeof team)[number]; tint: string }) {
-  const [open, setOpen] = useState(false)
-  // The preview skips short greetings and headings and runs the paragraphs together.
-  const preview = member.bio
-    .split('\n')
-    .filter((line) => line.trim().length > 40)
-    .join(' ')
+  const paragraphs = member.bio
+    .replace(/A bit about me:\s+/, 'A bit about me: ')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter((p) => p && !headings.includes(p))
 
   return (
     <motion.article
@@ -141,37 +142,29 @@ function TeamCard({ member, tint }: { member: (typeof team)[number]; tint: strin
       whileInView="visible"
       viewport={{ once: true }}
       variants={fadeUp}
-      className={`rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 items-center md:items-start ${tint}`}
+      className="rounded-2xl overflow-hidden bg-white shadow-sm border border-gray-200"
     >
-      <div className="relative w-full max-w-xs md:w-64 shrink-0 aspect-square">
-        <Image
-          src={member.image}
-          alt={member.name}
-          fill
-          className="object-cover object-top rounded-xl shadow-md"
-        />
+      <div className={`flex flex-col sm:flex-row items-center gap-5 sm:gap-8 p-6 md:px-10 text-center sm:text-left ${tint}`}>
+        <div className="relative w-40 h-40 shrink-0">
+          <Image
+            src={member.image}
+            alt={member.name}
+            fill
+            className="object-cover object-top rounded-full border-4 border-white shadow-md"
+          />
+        </div>
+        <div>
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900">{member.name}</h2>
+          <p className="mt-1 font-medium text-gray-700">{member.role}</p>
+        </div>
       </div>
 
-      <div className="flex-1 w-full">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900">{member.name}</h2>
-        <p className="mt-1 font-medium text-gray-600">{member.role}</p>
-
-        <p
-          className={`mt-4 text-gray-700 leading-7 ${
-            open ? 'whitespace-pre-line' : 'line-clamp-4'
-          }`}
-        >
-          {open ? member.bio : preview}
-        </p>
-
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          className="mt-5 cursor-pointer bg-[#f6b1cb] text-black px-5 py-2 rounded-full hover:bg-[#ee94b6] transition"
-        >
-          {open ? 'Show less' : `Read more about ${member.name.split(' ')[0]}`}
-        </button>
+      <div className="p-6 md:p-10 md:columns-2 md:gap-10 text-gray-700 leading-7">
+        {paragraphs.map((text) => (
+          <p key={text} className="mb-4 whitespace-pre-line">
+            {text}
+          </p>
+        ))}
       </div>
     </motion.article>
   )
@@ -192,12 +185,12 @@ export default function Team() {
 
       {/* TEAM MEMBERS */}
       <section className="w-full bg-[#FFF9F5] py-16 px-6">
-        <div className="max-w-4xl mx-auto space-y-8">
+        <div className="max-w-5xl mx-auto space-y-10">
           {team.map((member, i) => (
             <TeamCard
               key={member.name}
               member={member}
-              tint={i % 2 === 0 ? 'bg-[#E8DDF5]' : 'bg-[#AFC7A5]/50'}
+              tint={i % 2 === 0 ? 'bg-[#E8DDF5]' : 'bg-[#AFC7A5]/60'}
             />
           ))}
         </div>
