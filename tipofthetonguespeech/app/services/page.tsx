@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import PageHeader from '@/components/PageHeader'
 import ColoredLine from '@/components/ColoredLine'
 
 const fadeUp = {
@@ -19,19 +20,11 @@ export default function Services() {
     <main className="flex flex-col items-center">
       <Header />
 
-      {/* PAGE INTRO */}
-      <section className="w-full py-24 px-6 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            Our Services
-          </h1>
-
-          <p className="text-gray-700 text-lg leading-8">
-            We provide individualized speech and language therapy tailored to
-            each child’s unique strengths, needs, and goals.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        page="services"
+        title="Our Services"
+        subtitle="We provide individualized speech and language therapy tailored to each child’s unique strengths, needs, and goals."
+      />
 
       <ColoredLine />
 

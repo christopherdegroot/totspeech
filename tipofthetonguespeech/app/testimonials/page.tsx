@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import PageHeader from '@/components/PageHeader'
 import ColoredLine from '@/components/ColoredLine'
 
 const fadeUp = {
@@ -50,22 +51,11 @@ export default function Testimonials() {
     <main className="flex flex-col items-center overflow-hidden">
       <Header />
 
-      {/* HERO */}
-      <section className="w-full py-28 px-6 bg-white text-center">
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-bold mb-6"
-        >
-          What Families Say
-        </motion.h1>
-
-        <p className="max-w-2xl mx-auto text-gray-700 text-lg leading-8">
-          Every story matters. Here’s what families have shared about their
-          experience with Tip of the Tongue Speech & Language Therapy.
-        </p>
-      </section>
+      <PageHeader
+        page="testimonials"
+        title="What Families Say"
+        subtitle="Every story matters. Here’s what families have shared about their experience with Tip of the Tongue Speech & Language Therapy."
+      />
 
       <ColoredLine />
 

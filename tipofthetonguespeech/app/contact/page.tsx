@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import PageHeader from '@/components/PageHeader'
 import ColoredLine from '@/components/ColoredLine'
 
 const fadeUp = {
@@ -19,18 +20,11 @@ export default function Contact() {
     <main className="flex flex-col items-center">
       <Header />
 
-      {/* HEADER */}
-      <section className="w-full py-16 px-6 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            Contact Us
-          </h1>
-
-          <p className="text-gray-700 text-lg leading-8">
-            We’d love to hear from you. If you have any questions, inquiries,
-            or would like to book a consultation, please reach out.
-          </p>
-
+      <PageHeader
+        page="contact"
+        title="Contact Us"
+        subtitle="We’d love to hear from you. If you have any questions, inquiries, or would like to book a consultation, please reach out."
+      >
           <a
             href="mailto:laura@tipofthetonguespeech.ca"
             className="mt-8 inline-flex flex-col items-center gap-1 max-w-full rounded-2xl border-2 border-[#f6b1cb] bg-[#FFF9F5] px-8 py-5 hover:bg-[#fde8f0] transition"
@@ -40,8 +34,7 @@ export default function Contact() {
               laura@tipofthetonguespeech.ca
             </span>
           </a>
-        </div>
-      </section>
+      </PageHeader>
 
       <ColoredLine />
 

@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import PageHeader from '@/components/PageHeader'
 import ColoredLine from '@/components/ColoredLine'
 
 const fadeUp = {
@@ -19,16 +20,10 @@ export default function Funding() {
     <main className="flex flex-col items-center">
       <Header />
 
-      {/* PAGE INTRO */}
-      <section className="w-full py-24 px-6 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            Funding & Coverage
-          </h1>
-
-          
-        </div>
-      </section>
+      <PageHeader
+        page="funding"
+        title="Funding & Coverage"
+      />
 
       <ColoredLine />
 
