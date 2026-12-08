@@ -129,7 +129,7 @@ I believe every child is unique, with their own strengths, interests, and ways o
 // Subheadings that are left out so every bio reads the same way.
 const headings = ['Education and Credentials', 'Professional Experience', 'Special Interests', 'Personal Interests', 'Philosophy of Care']
 
-function TeamCard({ member, tint }: { member: (typeof team)[number]; tint: string }) {
+function TeamCard({ member, flip, tint }: { member: (typeof team)[number]; flip: boolean; tint: string }) {
   const paragraphs = member.bio
     .replace(/A bit about me:\s+/, 'A bit about me: ')
     .split(/\n\s*\n/)
@@ -142,30 +142,30 @@ function TeamCard({ member, tint }: { member: (typeof team)[number]; tint: strin
       whileInView="visible"
       viewport={{ once: true }}
       variants={fadeUp}
-      className="rounded-2xl overflow-hidden bg-white shadow-sm border border-gray-200"
+      className={`flow-root rounded-2xl p-6 md:p-10 text-gray-700 leading-7 ${tint}`}
     >
-      <div className={`flex flex-col sm:flex-row items-center gap-5 sm:gap-8 p-6 md:px-10 text-center sm:text-left ${tint}`}>
-        <div className="relative w-40 h-40 shrink-0">
-          <Image
-            src={member.image}
-            alt={member.name}
-            fill
-            className="object-cover object-top rounded-full border-4 border-white shadow-md"
-          />
-        </div>
-        <div>
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900">{member.name}</h2>
-          <p className="mt-1 font-medium text-gray-700">{member.role}</p>
-        </div>
+      {/* The photo floats so the bio wraps beside and then under it. */}
+      <div
+        className={`relative aspect-[4/5] w-full max-w-xs mx-auto mb-6 md:w-80 ${
+          flip ? 'md:float-right md:ml-10' : 'md:float-left md:mr-10'
+        }`}
+      >
+        <Image
+          src={member.image}
+          alt={member.name}
+          fill
+          className="object-cover rounded-xl shadow-md"
+        />
       </div>
 
-      <div className="p-6 md:p-10 md:columns-2 md:gap-10 text-gray-700 leading-7">
-        {paragraphs.map((text) => (
-          <p key={text} className="mb-4 whitespace-pre-line">
-            {text}
-          </p>
-        ))}
-      </div>
+      <h2 className="text-2xl md:text-3xl font-bold text-gray-900">{member.name}</h2>
+      <p className="mt-1 mb-5 font-medium text-gray-600">{member.role}</p>
+
+      {paragraphs.map((text) => (
+        <p key={text} className="mb-4 last:mb-0 whitespace-pre-line">
+          {text}
+        </p>
+      ))}
     </motion.article>
   )
 }
@@ -190,7 +190,8 @@ export default function Team() {
             <TeamCard
               key={member.name}
               member={member}
-              tint={i % 2 === 0 ? 'bg-[#E8DDF5]' : 'bg-[#AFC7A5]/60'}
+              flip={i % 2 === 1}
+              tint={i % 2 === 0 ? 'bg-[#E8DDF5]' : 'bg-[#AFC7A5]/50'}
             />
           ))}
         </div>
