@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -19,6 +20,7 @@ const fadeUp = {
 const team = [
   {
     name: 'Laura de Groot',
+    role: 'Founder · Speech-Language Pathologist',
     image: '/laura_home.webp',
     bio: `Hi, I’m Laura! 
 
@@ -41,6 +43,7 @@ I am currently providing speech-language therapy sessions in the Vancouver area.
   },
   {
     name: 'Macaela MacWilliams',
+    role: 'Speech-Language Pathologist',
     image: '/Picture1.jpg',
     bio: `Hi! I'm Macaela.  
 
@@ -64,6 +67,7 @@ I am currently providing speech-language therapy sessions in Maple Ridge.`,
   },
   {
     name: 'Emily Yuan',
+    role: 'Speech-Language Pathology Assistant',
     image: '/Picture2.jpg',
     bio: `Hi, I’m Emily! 
 
@@ -75,10 +79,11 @@ Outside of work and school, I love spending time with my cats Toad and George, a
   },
   {
     name: 'Tana Glesman',
+    role: 'Speech-Language Pathologist',
     image: '/Picture3.jpg',
     bio: `Hi, I'm Tana! 
 
-I am a registered-speech-language pathologist, and I am passionate about working with children and families to help foster their communication skills in a fun and play-based way. I love creating meaningful relationships with my clients and their families. I value creating an engaging and supportive environment where children can feel confident and find success.  
+I am a registered speech-language pathologist, and I am passionate about working with children and families to help foster their communication skills in a fun and play-based way. I love creating meaningful relationships with my clients and their families. I value creating an engaging and supportive environment where children can feel confident and find success.  
 
 I received my Master of Science degree in Speech-Language Pathology from the University of Alberta in 2019 and I am registered with the College of Health and Care Professionals of BC. I have been an SLP for 7 years and have had the privilege of supporting children in a variety of settings including daycares, preschools, at home, in the public school system, and private practice.  
 
@@ -95,7 +100,8 @@ I love the beach and being outside in nature, or snuggled up on my couch with my
 I do not like coffee and prefer iced water over anything else!`,
   },
   {
-    name: 'Madison Copiak ',
+    name: 'Madison Copiak',
+    role: 'Speech-Language Pathologist',
     image: '/Picture4.jpg',
     bio: `Hello! My name is Madison Copiak, and I am a registered Speech-Language Pathologist with Tip of the Tongue Speech & Language Therapy. I have a passion for empowering children and families, and I strive to create a welcoming and supportive environment for every client I work with. 
 
@@ -121,6 +127,56 @@ I believe every child is unique, with their own strengths, interests, and ways o
   },
 ]
 
+function TeamCard({ member, tint }: { member: (typeof team)[number]; tint: string }) {
+  const [open, setOpen] = useState(false)
+  // The preview skips short greetings and headings and runs the paragraphs together.
+  const preview = member.bio
+    .split('\n')
+    .filter((line) => line.trim().length > 40)
+    .join(' ')
+
+  return (
+    <motion.article
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      variants={fadeUp}
+      className={`rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 items-center md:items-start ${tint}`}
+    >
+      <div className="relative w-full max-w-xs md:w-64 shrink-0 aspect-square">
+        <Image
+          src={member.image}
+          alt={member.name}
+          fill
+          className="object-cover object-top rounded-xl shadow-md"
+        />
+      </div>
+
+      <div className="flex-1 w-full">
+        <h2 className="text-2xl md:text-3xl font-bold text-gray-900">{member.name}</h2>
+        <p className="mt-1 font-medium text-gray-600">{member.role}</p>
+
+        <p
+          className={`mt-4 text-gray-700 leading-7 ${
+            open ? 'whitespace-pre-line' : 'line-clamp-4'
+          }`}
+        >
+          {open ? member.bio : preview}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          className="mt-5 cursor-pointer bg-[#f6b1cb] text-black px-5 py-2 rounded-full hover:bg-[#ee94b6] transition"
+        >
+          {open ? 'Show less' : `Read more about ${member.name.split(' ')[0]}`}
+        </button>
+      </div>
+    </motion.article>
+  )
+}
+
 export default function Team() {
   return (
     <main className="flex flex-col items-center">
@@ -135,51 +191,15 @@ export default function Team() {
       <ColoredLine />
 
       {/* TEAM MEMBERS */}
-      <section className="w-full bg-[#FFF9F5]">
-        <div className="mx-auto">
-
+      <section className="w-full bg-[#FFF9F5] py-16 px-6">
+        <div className="max-w-4xl mx-auto space-y-8">
           {team.map((member, i) => (
-  <motion.section
-    key={member.name}
-    initial="hidden"
-    whileInView="visible"
-    viewport={{ once: true }}
-    custom={i}
-    variants={fadeUp}
-    className={`w-full py-16 px-6 ${
-      i % 2 === 0 ? 'bg-[#DCCEF2]' : 'bg-[#FFF9F5]'
-    }`}
-  >
-    <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 md:gap-16 items-start">
-      
-      {/* IMAGE */}
-      <div className={`w-full ${i % 2 === 1 ? 'md:order-2' : ''}`}>
-        <div className="relative w-full aspect-square">
-          <Image
-            src={member.image}
-            alt={member.name}
-            fill
-            className="object-cover rounded-2xl shadow-md"
-          />
-        </div>
-      </div>
-
-      {/* TEXT */}
-      <div className={`flex flex-col justify-center ${
-        i % 2 === 1 ? 'md:order-1' : ''
-      }`}>
-        <h2 className="text-4xl font-bold mb-6">
-          {member.name}
-        </h2>
-
-        <div className="max-w-xl whitespace-pre-line text-gray-700 text-lg leading-8">
-          {member.bio}
-        </div>
-      </div>
-    </div>
-  </motion.section>
-))}
-
+            <TeamCard
+              key={member.name}
+              member={member}
+              tint={i % 2 === 0 ? 'bg-[#E8DDF5]' : 'bg-[#AFC7A5]/50'}
+            />
+          ))}
         </div>
       </section>
 
