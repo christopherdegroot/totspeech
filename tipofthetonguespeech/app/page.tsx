@@ -75,12 +75,20 @@ export default function Home() {
         </p>
       </div>
 
-      <a
-        href="/services"
-        className="inline-block w-fit bg-[#f6b1cb] text-black px-6 py-3 rounded-full hover:bg-gray-800 transition"
-      >
-        Read more about our services
-      </a>
+      <div className="flex flex-wrap gap-4">
+        <a
+          href="/contact"
+          className="inline-block bg-[#f6b1cb] text-black font-semibold px-6 py-3 rounded-full hover:bg-[#ee94b6] transition"
+        >
+          Get in Touch
+        </a>
+        <a
+          href="/services"
+          className="inline-block bg-white text-gray-900 px-6 py-3 rounded-full hover:bg-gray-100 transition"
+        >
+          Read more about our services
+        </a>
+      </div>
     </div>
 
     <div className="relative w-full aspect-[4/3]">
@@ -128,7 +136,7 @@ export default function Home() {
 
       <a
         href="/team"
-        className="inline-block w-fit bg-[#f6b1cb] text-black px-6 py-3 rounded-full hover:bg-gray-800 transition"
+        className="inline-block w-fit bg-[#f6b1cb] text-black px-6 py-3 rounded-full hover:bg-[#ee94b6] transition"
       >
         Read more about our team
       </a>
@@ -165,7 +173,7 @@ export default function Home() {
   <div className="mt-auto flex justify-end">
     <a
       href="/testimonials"
-      className="inline-block bg-[#f6b1cb] text-black px-5 py-2 rounded-full hover:bg-gray-800 transition"
+      className="inline-block bg-[#f6b1cb] text-black px-5 py-2 rounded-full hover:bg-[#ee94b6] transition"
     >
       Read more
     </a>
@@ -184,7 +192,7 @@ export default function Home() {
   <div className="mt-auto flex justify-end">
     <a
       href="/testimonials"
-      className="inline-block bg-[#f6b1cb] text-black px-5 py-2 rounded-full hover:bg-gray-800 transition"
+      className="inline-block bg-[#f6b1cb] text-black px-5 py-2 rounded-full hover:bg-[#ee94b6] transition"
     >
       Read more
     </a>
@@ -204,7 +212,7 @@ Her sessions are engaging, patient, and thoughtfully adapted to meet his unique 
   <div className="mt-auto flex justify-end">
     <a
       href="/testimonials"
-      className="inline-block bg-[#f6b1cb] text-black px-5 py-2 rounded-full hover:bg-gray-800 transition"
+      className="inline-block bg-[#f6b1cb] text-black px-5 py-2 rounded-full hover:bg-[#ee94b6] transition"
     >
       Read more
     </a>
@@ -230,7 +238,7 @@ Her sessions are engaging, patient, and thoughtfully adapted to meet his unique 
         </p>
         <a
           href='/contact'
-          className='bg-[#f6b1cb] text-black px-6 py-3 rounded-full hover:bg-gray-800 transition'
+          className='bg-[#f6b1cb] text-black px-6 py-3 rounded-full hover:bg-[#ee94b6] transition'
         >
           Get in Touch
         </a>

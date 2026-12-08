@@ -31,7 +31,7 @@ export default function Header() {
         </div>
 
         {/* NAV */}
-        <nav className="flex flex-wrap justify-center items-center gap-x-4 md:gap-x-6 gap-y-1 text-sm font-medium text-gray-700">
+        <nav className="grid grid-cols-3 justify-items-center gap-x-8 gap-y-2 md:flex md:items-center md:gap-6 text-sm font-medium text-gray-700">
 
           {navLinks.map((link) => {
             const isActive = pathname === link.href

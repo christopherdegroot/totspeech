@@ -20,7 +20,7 @@ export default function Contact() {
       <Header />
 
       {/* HEADER */}
-      <section className="w-full py-24 px-6 bg-white">
+      <section className="w-full py-16 px-6 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-6">
             Contact Us
@@ -30,6 +30,16 @@ export default function Contact() {
             We’d love to hear from you. If you have any questions, inquiries,
             or would like to book a consultation, please reach out.
           </p>
+
+          <a
+            href="mailto:laura@tipofthetonguespeech.ca"
+            className="mt-8 inline-flex flex-col items-center gap-1 max-w-full rounded-2xl border-2 border-[#f6b1cb] bg-[#FFF9F5] px-8 py-5 hover:bg-[#fde8f0] transition"
+          >
+            <span className="text-sm font-semibold text-gray-600">Email us at</span>
+            <span className="text-base sm:text-xl font-bold text-gray-900 underline underline-offset-4 break-all">
+              laura@tipofthetonguespeech.ca
+            </span>
+          </a>
         </div>
       </section>
 
@@ -72,17 +82,25 @@ export default function Contact() {
   <p>
     Thank you for reaching out. We look forward to meeting you and your child!
   </p>
-  <br></br>
 </div>
 
-          <a
-            href="mailto:laura@tipofthetonguespeech.ca"
-            className="inline-block bg-[#f6b1cb] text-black px-8 py-3 rounded-full hover:bg-gray-800 transition"
-          >
-            Email Us
-          </a>
-
-          <p className="mt-4 text-gray-700">laura@tipofthetonguespeech.ca</p>
+          <div className="mt-10 border-t border-gray-200 pt-8 text-center">
+            <a
+              href="mailto:laura@tipofthetonguespeech.ca"
+              className="inline-block bg-[#f6b1cb] text-black font-semibold px-8 py-3 rounded-full hover:bg-[#ee94b6] transition"
+            >
+              Email Us
+            </a>
+            <p className="mt-4 text-gray-600">
+              or write to{' '}
+              <a
+                href="mailto:laura@tipofthetonguespeech.ca"
+                className="font-medium text-gray-900 underline underline-offset-4 break-all"
+              >
+                laura@tipofthetonguespeech.ca
+              </a>
+            </p>
+          </div>
 
         </div>
       </motion.section>

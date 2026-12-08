@@ -121,7 +121,7 @@ export default function Testimonials() {
 
         <a
           href="/contact"
-          className="inline-block bg-[#f6b1cb] text-black px-8 py-3 rounded-full hover:bg-gray-800 transition"
+          className="inline-block bg-[#f6b1cb] text-black px-8 py-3 rounded-full hover:bg-[#ee94b6] transition"
         >
           Contact Us
         </a>

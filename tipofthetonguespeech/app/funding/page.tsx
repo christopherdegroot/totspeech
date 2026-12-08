@@ -43,7 +43,7 @@ export default function Funding() {
         <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-200 p-8 md:p-12">
           
 
-          <div className="text-gray-700 text-lg leading-8 text-center">
+          <div className="text-gray-700 text-lg leading-8 md:text-center">
             <p>
 <strong className="block text-gray-900">Extended Health Insurance</strong>
 Many extended health insurance plans offer a certain amount of coverage for SLP services annually. Please inquire with your insurer if you are able to be reimbursed for SLP services. Examples of insurance providers include Pacific Blue Cross, Canada Life, Manulife, etc.

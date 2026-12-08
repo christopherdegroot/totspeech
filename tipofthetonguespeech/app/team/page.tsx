@@ -144,7 +144,7 @@ export default function Team() {
 
       {/* TEAM MEMBERS */}
       <section className="w-full bg-[#FFF9F5]">
-        <div className="mx-auto space-y-20">
+        <div className="mx-auto">
 
           {team.map((member, i) => (
   <motion.section
@@ -154,11 +154,11 @@ export default function Team() {
     viewport={{ once: true }}
     custom={i}
     variants={fadeUp}
-    className={`w-full py-24 px-6 ${
+    className={`w-full py-16 px-6 ${
       i % 2 === 0 ? 'bg-[#DCCEF2]' : 'bg-[#FFF9F5]'
     }`}
   >
-    <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+    <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 md:gap-16 items-start">
       
       {/* IMAGE */}
       <div className={`w-full ${i % 2 === 1 ? 'md:order-2' : ''}`}>
