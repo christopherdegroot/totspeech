@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="flex flex-col items-start justify-end space-y-4">
 
           <p className="text-gray-700 text-sm leading-6 max-w-2xl">
-            All Speech-Language Pathologists are licensed by and a registrants of the College of Health and Care Professionals of British Columbia. Any unresolved concerns about a registrant’s practice may be reported to{' '}
+            All Speech-Language Pathologists are licensed by and are registrants of the College of Health and Care Professionals of British Columbia. Any unresolved concerns about a registrant’s practice may be reported to{' '}
             <a
               href="https://chcpbc.org/"
               target="_blank"
@@ -42,7 +42,7 @@ export default function Footer() {
         <div className="relative w-full h-40 md:h-44 flex justify-end items-end">
 
           <Image
-            src="/Picture1.png"
+            src="/logo.webp"
             alt="Tip of the Tongue Logo"
             fill
             className="object-contain object-right-bottom"

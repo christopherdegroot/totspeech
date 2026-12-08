@@ -24,7 +24,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className='relative w-full h-[80vh]'>
         <Image
-          src='/laura_banner2.png'
+          src='/laura_banner2.webp'
           alt='Hero Banner'
           fill
           className='object-cover'
@@ -35,7 +35,7 @@ export default function Home() {
             initial='hidden'
             animate='visible'
             variants={fadeUp}
-            className='text-white text-4xl md:text-6xl font-bold text-center px-4'
+            className='text-white text-4xl md:text-6xl !leading-tight font-bold text-center px-4 [text-shadow:0_2px_12px_rgb(0_0_0/0.8)]'
           >
             Tip of the Tongue Speech & Language Therapy
           </motion.h1>
@@ -85,7 +85,7 @@ export default function Home() {
 
     <div className="relative w-full aspect-[4/3]">
       <Image
-        src="/laura_home.png"
+        src="/laura_home.webp"
         alt="Services"
         fill
         className="object-cover rounded-xl shadow-md"
@@ -107,7 +107,7 @@ export default function Home() {
   <div className="bg-[#AFC7A5] rounded-2xl p-8 md:p-12 grid md:grid-cols-2 gap-12 items-center">
     <div className="relative w-full aspect-[4/3] order-1 md:order-2">
       <Image
-        src="/laura_banner.png"
+        src="/laura_banner.webp"
         alt="Our Team"
         fill
         className="object-cover rounded-xl shadow-md"
@@ -226,7 +226,7 @@ Her sessions are engaging, patient, and thoughtfully adapted to meet his unique 
       >
         <h2 className='text-3xl font-bold mb-4'>Ready to get started?</h2>
         <p className='mb-6 text-gray-600'>
-          If you have concerns about your child or teen's speech and/or language development, <br></br>contact us today for an initial assessment with a friendly and caring registered speech-language pathologist. 
+          If you have concerns about your child or teen’s speech and/or language development, <br></br>contact us today for an initial assessment with a friendly and caring registered speech-language pathologist. 
         </p>
         <a
           href='/contact'

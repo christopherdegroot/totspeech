@@ -48,23 +48,23 @@ export default function Contact() {
         <div className="text-gray-700 text-lg leading-8 space-y-6">
   <p>
     When contacting us, please include the following information to help us
-    understand your child's needs:
+    understand your child’s needs:
   </p>
 
   <div className="bg-[#FFF9F5] border border-gray-200 rounded-xl p-6">
     <ul className="list-disc pl-6 space-y-3">
-      <li>Your child's name</li>
-      <li>Your child's age</li>
+      <li>Your child’s name</li>
+      <li>Your child’s age</li>
       <li>Your location</li>
       <li>
-        Any questions or concerns you have regarding your child's communication
+        Any questions or concerns you have regarding your child’s communication
         skills, including any previous or suspected diagnoses.
       </li>
       <li>
         Any written documentation you wish to share from previous service
         providers (such as assessment reports or a list of therapy goals). This
         is encouraged so the therapist can gain a better understanding of your
-        child's needs before the initial session.
+        child’s needs before the initial session.
       </li>
     </ul>
   </div>
@@ -81,6 +81,8 @@ export default function Contact() {
           >
             Email Us
           </a>
+
+          <p className="mt-4 text-gray-700">laura@tipofthetonguespeech.ca</p>
 
         </div>
       </motion.section>

@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -18,26 +17,21 @@ export default function Header() {
 
   return (
     <header className="w-full px-4 py-3 bg-[#f6b1cb] shadow-md sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
 
         {/* LEFT: LOGO + BRAND */}
         <div className="flex items-center gap-3">
 
-          {/* LOGO IMAGE */}
-          <div className="w-10 h-10 relative rounded-full overflow-hidden">
-           
-          </div>
-
           <Link
             href="/"
-            className="text-xl font-bold text-gray-800 leading-tight"
+            className="text-base md:text-xl font-bold text-gray-800 leading-tight text-center md:text-left"
           >
             Tip of the Tongue Speech & Language Therapy
           </Link>
         </div>
 
         {/* NAV */}
-        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-700">
+        <nav className="flex flex-wrap justify-center items-center gap-x-4 md:gap-x-6 gap-y-1 text-sm font-medium text-gray-700">
 
           {navLinks.map((link) => {
             const isActive = pathname === link.href
