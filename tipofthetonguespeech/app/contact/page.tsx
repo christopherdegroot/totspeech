@@ -3,8 +3,8 @@
 import { motion } from 'framer-motion'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import Link from 'next/link'
 import PageHeader from '@/components/PageHeader'
-import ColoredLine from '@/components/ColoredLine'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -24,19 +24,18 @@ export default function Contact() {
         page="contact"
         title="Contact Us"
         subtitle="We’d love to hear from you. If you have any questions, inquiries, or would like to book a consultation, please reach out."
-      >
-          <a
-            href="mailto:laura@tipofthetonguespeech.ca"
-            className="mt-8 inline-flex flex-col items-center gap-1 max-w-full rounded-2xl border-2 border-[#f6b1cb] bg-[#FFF9F5] px-8 py-5 hover:bg-[#fde8f0] transition"
-          >
-            <span className="text-sm font-semibold text-gray-600">Email us at</span>
-            <span className="text-base sm:text-xl font-bold text-gray-900 underline underline-offset-4 break-all">
-              laura@tipofthetonguespeech.ca
-            </span>
-          </a>
-      </PageHeader>
+      />
 
-      <ColoredLine />
+      {/* EMAIL BAND */}
+      <div className="w-full bg-[#AFC7A5] px-6 py-8 text-center">
+        <p className="text-gray-800 font-medium mb-2">Email us at</p>
+        <a
+          href="mailto:laura@tipofthetonguespeech.ca"
+          className="text-lg sm:text-3xl font-bold text-gray-900 underline decoration-2 underline-offset-8 hover:text-black break-all"
+        >
+          laura@tipofthetonguespeech.ca
+        </a>
+      </div>
 
       {/* CONTACT BLOCK */}
       <motion.section
@@ -74,6 +73,11 @@ export default function Contact() {
 
   <p>
     Thank you for reaching out. We look forward to meeting you and your child!
+  </p>
+  <p className="text-base">
+    <Link href="/privacy" className="underline underline-offset-4">
+      How we handle your information
+    </Link>
   </p>
 </div>
 

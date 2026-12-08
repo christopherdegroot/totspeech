@@ -56,6 +56,8 @@ export default function Footer() {
       {/* BOTTOM BAR */}
       <div className="border-t border-gray-200 py-4 text-center text-xs text-gray-600">
         © {new Date().getFullYear()} Tip of the Tongue Speech & Language Therapy
+        {' · '}
+        <a href="/privacy" className="underline">Privacy</a>
       </div>
 
     </footer>
