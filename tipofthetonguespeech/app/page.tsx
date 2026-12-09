@@ -86,7 +86,7 @@ export default function Home() {
 
         <p>
           We provide services across Greater Vancouver and areas of the Fraser
-          Valley. We currently have availability in Vancouver, Maple Ridge,
+          Valley. We currently have availability in Vancouver, Burnaby, Maple Ridge,
           Pitt Meadows, Port Coquitlam, Coquitlam, and areas of Surrey.
         </p>
       </div>

@@ -30,7 +30,7 @@ const faqs: { question: string; answer: React.ReactNode[] }[] = [
     question: 'Where are sessions held?',
     answer: [
       <>
-        Sessions are held in the comfort of your home. We currently have speech-language pathologists servicing Maple Ridge, Pitt Meadows, and areas of Surrey and Vancouver. Please{' '}
+        Sessions are held in the comfort of your home. We currently have speech-language pathologists servicing Vancouver, Burnaby, Maple Ridge, Pitt Meadows, Port Coquitlam, Coquitlam, and areas of Surrey. Please{' '}
         <a href="mailto:laura@tipofthetonguespeech.ca" className={link}>email</a>{' '}
         to inquire whether a speech-language pathologist is available in your area.
       </>,
