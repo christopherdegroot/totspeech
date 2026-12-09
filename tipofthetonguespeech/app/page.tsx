@@ -27,18 +27,33 @@ export default function Home() {
           src='/laura_banner2.webp'
           alt='Hero Banner'
           fill
-          className='object-cover'
+          className='object-cover object-[50%_25%]'
           priority  
         />
-        <div className='absolute inset-0  bg-opacity-50 flex items-center justify-center'>
-          <motion.h1
-            initial='hidden'
-            animate='visible'
-            variants={fadeUp}
-            className='text-white text-4xl md:text-6xl !leading-tight font-bold text-center px-4 [text-shadow:0_2px_12px_rgb(0_0_0/0.8)]'
-          >
-            Tip of the Tongue Speech & Language Therapy
-          </motion.h1>
+        <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-10 md:pb-16'>
+          <div className='flex flex-col items-center px-4 text-center'>
+            <motion.h1
+              initial='hidden'
+              animate='visible'
+              variants={fadeUp}
+              className='text-white text-4xl md:text-6xl !leading-tight font-bold [text-shadow:0_2px_12px_rgb(0_0_0/0.8)]'
+            >
+              Tip of the Tongue Speech & Language Therapy
+            </motion.h1>
+
+            <motion.div
+              initial='hidden'
+              animate='visible'
+              custom={2.5}
+              variants={fadeUp}
+              className='mt-6 flex flex-col items-center'
+            >
+              <span className='h-1 w-16 rounded-full bg-[#f6b1cb]' aria-hidden='true' />
+              <p className='mt-5 max-w-3xl text-white text-xl md:text-3xl font-medium !leading-snug [text-shadow:0_2px_12px_rgb(0_0_0/0.8)]'>
+                In-home speech & language therapy services across areas of Metro Vancouver
+              </p>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -58,6 +73,7 @@ export default function Home() {
 
       <div className="space-y-6 text-gray-700 text-lg leading-8 mb-10">
         <p>
+          <strong className="text-gray-900">We come to you!</strong>{' '}
           Tip of the Tongue Speech & Language Therapy is a private practice
           providing speech and language therapy to children in the comfort of
           their own home.
