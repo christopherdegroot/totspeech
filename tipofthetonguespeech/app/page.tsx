@@ -24,7 +24,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className='relative w-full h-[80vh]'>
         <Image
-          src='/laura_banner2.webp'
+          src='/header_3.jpg'
           alt='Hero Banner'
           fill
           className='object-cover object-[50%_25%]'
@@ -87,7 +87,7 @@ export default function Home() {
         <p>
           We provide services across Greater Vancouver and areas of the Fraser
           Valley. We currently have availability in Vancouver, Maple Ridge,
-          Pitt Meadows, and areas of Surrey.
+          Pitt Meadows, Port Coquitlam, Coquitlam, and areas of Surrey.
         </p>
       </div>
 
@@ -109,7 +109,7 @@ export default function Home() {
 
     <div className="relative w-full aspect-[4/3]">
       <Image
-        src="/laura_home.webp"
+        src="/what-we-do.jpg"
         alt="Services"
         fill
         className="object-cover rounded-xl shadow-md"

@@ -15,7 +15,7 @@ export default function PageHeader({ page, title, subtitle, children }: Props) {
   return (
     <section
       className={`w-full px-6 py-16 bg-white bg-cover bg-center ${
-        photo ? 'min-h-[320px] flex items-center' : ''
+        photo ? 'min-h-[360px] flex items-center' : ''
       }`}
       style={
         photo
