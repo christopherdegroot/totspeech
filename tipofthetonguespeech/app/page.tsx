@@ -30,7 +30,7 @@ export default function Home() {
           className='object-cover object-[50%_25%]'
           priority  
         />
-        <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-10 md:pb-16'>
+        <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-[12vh] md:pb-[17vh]'>
           <div className='flex flex-col items-center px-4 text-center'>
             <motion.h1
               initial='hidden'
